@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Summer English Adventure - 5th Grade</title>
+    <style>
+      :root {
+        --primary-color: #ff9f1c; /* Orange */
+        --secondary-color: #2ec4b6; /* Teal */
+        --accent-color: #ffbf69; /* Light Orange */
+        --text-color: #333;
+        --bg-color: #cbf3f0;
+        --card-bg: #ffffff;
+        --success: #95d5b2;
+        --error: #ff8fab;
+        --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-family);
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-image: radial-gradient(
+          var(--secondary-color) 1px,
+          transparent 1px
+        );
+        background-size: 20px 20px;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: var(--card-bg);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-bottom: 5px solid var(--primary-color);
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--secondary-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .score-board {
+        background: var(--accent-color);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+
+      /* --- Main Layout --- */
+      main {
+        flex: 1;
+        padding: 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* --- Navigation / Dashboard --- */
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        width: 100%;
+        margin-bottom: 2rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary-color);
+      }
+
+      .card h2 {
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .card p {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 1rem;
+      }
+
+      .icon {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      /* --- Active View Section --- */
+      .active-section {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: none; /* Hidden by default */
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px dashed #eee;
+        padding-bottom: 1rem;
+      }
+
+      .btn {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: background 0.2s;
+      }
+
+      .btn:hover {
+        background: #259e92;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--secondary-color);
+        color: var(--secondary-color);
+      }
+
+      .btn-outline:hover {
+        background: var(--secondary-color);
+        color: white;
+      }
+
+      /* --- Word List (10 Words) --- */
+      .word-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .word-item {
+        background: #fdfdfd;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .word-item .term {
+        font-weight: bold;
+        color: var(--primary-color);
+        font-size: 1.2rem;
+        display: block;
+      }
+
+      .word-item .translation {
+        font-size: 1.1rem;
+        color: #444;
+        font-weight: 500;
+        margin-top: 5px;
+      }
+
+      .word-item .example {
+        font-size: 0.85rem;
+        color: #777;
+        margin-top: 8px;
+        font-style: italic;
+      }
+
+      /* --- Quiz Interface --- */
+      .quiz-container {
+        text-align: center;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #eee;
+        border-radius: 5px;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--primary-color);
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      .question-box {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+      }
+
+      .question-text {
+        font-weight: bold;
+        color: #444;
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .option-btn {
+        background: white;
+        border: 2px solid var(--secondary-color);
+        padding: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .option-btn:hover {
+        background: var(--bg-color);
+      }
+
+      .option-btn .eng-opt {
+        font-weight: bold;
+      }
+
+      .option-btn .rus-opt {
+        font-size: 0.8rem;
+        color: #555;
+      }
+
+      .option-btn.selected {
+        background: var(--secondary-color);
+        color: white;
+      }
+
+      .option-btn.selected .rus-opt {
+        color: #eee;
+      }
+
+      .option-btn.correct {
+        background: var(--success);
+        border-color: var(--success);
+        color: white;
+      }
+
+      .option-btn.correct .rus-opt {
+        color: #eee;
+      }
+
+      .option-btn.wrong {
+        background: var(--error);
+        border-color: var(--error);
+        color: white;
+      }
+
+      .option-btn.wrong .rus-opt {
+        color: #eee;
+      }
+
+      .quiz-feedback {
+        margin-top: 1.5rem;
+        font-weight: bold;
+        min-height: 1.5rem;
+      }
+
+      /* --- Result Modal --- */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .modal {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .modal h3 {
+        color: var(--primary-color);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .final-score {
+        font-size: 3rem;
+        color: var(--secondary-color);
+        font-weight: bold;
+        margin: 1rem 0;
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 1rem;
+        color: #666;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .options-grid {
+          grid-template-columns: 1fr;
+        }
+        header {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span>🌟</span> English Holiday Hero</div>
+      <div class="score-board">
+        Total Stars: <span id="total-stars">0</span> ⭐
+      </div>
+    </header>
+
+    <main>
+      <!-- Dashboard (Home) -->
+      <div id="dashboard" class="dashboard">
+        <div class="card" onclick="openSection('words')">
+          <span class="icon">📖</span>
+          <h2>Today's 10 Words</h2>
+          <p>English + Russian</p>
+          <button class="btn">Start Learning</button>
+        </div>
+        <div class="card" onclick="openSection('vocab-quiz')">
+          <span class="icon">🦄</span>
+          <h2>Vocab Test</h2>
+          <p>Test translation memory.</p>
+          <button class="btn">Take Quiz</button>
+        </div>
+        <div class="card" onclick="openSection('grammar-quiz')">
+          <span class="icon">⚡</span>
+          <h2>Grammar Tenses</h2>
+          <p>Present, Past, Continuous</p>
+          <button class="btn">Take Quiz</button>
+        </div>
+      </div>
+
+      <!-- Section: Learn Words -->
+      <section id="section-words" class="active-section">
+        <div class="section-header">
+          <h2>📅 Day <span id="day-display">1</span> Vocabulary</h2>
+          <button class="btn btn-outline" onclick="goHome()">Back</button>
+        </div>
+        <p style="margin-bottom: 1.5rem; text-align: center">
+          Here are your 10 words for today. Memorize the Russian meanings!
+        </p>
+        <div id="word-container" class="word-grid">
+          <!-- Words injected here via JS -->
+        </div>
+        <div style="text-align: center; margin-top: 2rem">
+          <button class="btn" onclick="openSection('vocab-quiz')">
+            I'm ready for the test!
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: Vocabulary Quiz -->
+      <section id="section-vocab-quiz" class="active-section">
+        <div class="section-header">
+          <h2>🦄 Vocabulary Challenge</h2>
+          <button class="btn btn-outline" onclick="goHome()">Quit</button>
+        </div>
+        <div class="progress-bar">
+          <div id="vocab-progress" class="progress-fill"></div>
+        </div>
+        <div class="quiz-container">
+          <div class="question-box">
+            <div id="vocab-question-text" class="question-text">
+              Question goes here...
+            </div>
+          </div>
+          <div id="vocab-options" class="options-grid">
+            <!-- Options injected here -->
+          </div>
+          <div id="vocab-feedback" class="quiz-feedback"></div>
+          <button
+            id="vocab-next-btn"
+            class="btn"
+            style="margin-top: 1rem; display: none"
+            onclick="nextVocabQuestion()"
+          >
+            Next Question
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: Grammar Quiz -->
+      <section id="section-grammar-quiz" class="active-section">
+        <div class="section-header">
+          <h2>⚡ Grammar Power</h2>
+          <button class="btn btn-outline" onclick="goHome()">Quit</button>
+        </div>
+        <div class="progress-bar">
+          <div id="grammar-progress" class="progress-fill"></div>
+        </div>
+        <div class="quiz-container">
+          <div class="question-box">
+            <p style="margin-bottom: 0.5rem; color: #666; font-size: 0.9rem">
+              Choose the correct tense form:
+            </p>
+            <div id="grammar-question-text" class="question-text">
+              She _____ to school everyday.
+            </div>
+          </div>
+          <div id="grammar-options" class="options-grid">
+            <!-- Options injected here -->
+          </div>
+          <div id="grammar-feedback" class="quiz-feedback"></div>
+          <button
+            id="grammar-next-btn"
+            class="btn"
+            style="margin-top: 1rem; display: none"
+            onclick="nextGrammarQuestion()"
+          >
+            Next Question
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal-overlay">
+      <div class="modal">
+        <h3>Great Job! 🎉</h3>
+        <p>You finished the quiz.</p>
+        <div class="final-score">8/10</div>
+        <p id="score-message">Keep it up!</p>
+        <button class="btn" onclick="closeModal()">Continue</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>3-Month English Challenge for 5th Graders</p>
+    </footer>
+
+    <script>
+      // --- Data: Word Lists with Russian Translation ---
+      const wordDatabase = [
+        // Day 1
+        [
+          {
+            word: "Adventure",
+            translation: "Приключение",
+            example: "We went on a big adventure.",
+          },
+          {
+            word: "Breeze",
+            translation: "Легкий ветерок",
+            example: "A cool breeze blew through the window.",
+          },
+          {
+            word: "Curious",
+            translation: "Любопытный",
+            example: "The curious cat looked inside the box.",
+          },
+          {
+            word: "Delicious",
+            translation: "Вкусный",
+            example: "The cake was delicious.",
+          },
+          {
+            word: "Eager",
+            translation: "Желающий",
+            example: "She was eager to start the game.",
+          },
+          {
+            word: "Fabric",
+            translation: "Ткань",
+            example: "My shirt is made of cotton fabric.",
+          },
+          {
+            word: "Giggle",
+            translation: "Хихикать",
+            example: "The girls started to giggle.",
+          },
+          {
+            word: "Habit",
+            translation: "Привычка",
+            example: "Brushing teeth is a good habit.",
+          },
+          {
+            word: "Island",
+            translation: "Остров",
+            example: "We visited a tropical island.",
+          },
+          {
+            word: "Jungle",
+            translation: "Джунгли",
+            example: "Lions live in the jungle.",
+          },
+        ],
+        // Day 2
+        [
+          {
+            word: "Keen",
+            translation: "Острый / Увлеченный",
+            example: "He has a keen sense of smell.",
+          },
+          {
+            word: "Ladder",
+            translation: "Лестница",
+            example: "Dad climbed the ladder to fix the roof.",
+          },
+          {
+            word: "Meadow",
+            translation: "Луг",
+            example: "Cows were eating in the meadow.",
+          },
+          {
+            word: "Nibble",
+            translation: "Покусывать",
+            example: "The mouse will nibble the cheese.",
+          },
+          {
+            word: "Orbit",
+            translation: "Орбита",
+            example: "The moon orbits the Earth.",
+          },
+          {
+            word: "Puddle",
+            translation: "Лужа",
+            example: "Don't step in that muddy puddle.",
+          },
+          {
+            word: "Quiver",
+            translation: "Дрожать",
+            example: "The bird began to quiver.",
+          },
+          {
+            word: "Rapid",
+            translation: "Быстрый",
+            example: "The river had a rapid flow.",
+          },
+          {
+            word: "Salty",
+            translation: "Соленый",
+            example: "Sea water is salty.",
+          },
+          {
+            word: "Talent",
+            translation: "Талант",
+            example: "Singing is her special talent.",
+          },
+        ],
+        // Day 3
+        [
+          {
+            word: "Ancient",
+            translation: "Древний",
+            example: "They visited ancient ruins.",
+          },
+          {
+            word: "Bald",
+            translation: "Лысый",
+            example: "His head is completely bald.",
+          },
+          {
+            word: "Cautious",
+            translation: "Осторожный",
+            example: "Be cautious when crossing the street.",
+          },
+          {
+            word: "Dentist",
+            translation: "Стоматолог",
+            example: "I have an appointment with the dentist.",
+          },
+          {
+            word: "Envelope",
+            translation: "Конверт",
+            example: "Put the letter in the envelope.",
+          },
+          {
+            word: "Feather",
+            translation: "Перо",
+            example: "The feather floated down.",
+          },
+          {
+            word: "Giant",
+            translation: "Гигантский",
+            example: "A giant redwood tree.",
+          },
+          {
+            word: "Hollow",
+            translation: "Полый",
+            example: "The tree trunk was hollow.",
+          },
+          {
+            word: "Insect",
+            translation: "Насекомое",
+            example: "An ant is a type of insect.",
+          },
+          {
+            word: "Jewel",
+            translation: "Драгоценность",
+            example: "The crown had a shiny jewel.",
+          },
+        ],
+      ];
+
+      // --- Data: Grammar Questions (With Russian translations for options) ---
+      const grammarQuestions = [
+        // Present Simple
+        {
+          question: "She _____ (play) tennis every Sunday.",
+          options: [
+            { eng: "play", rus: "играть" },
+            { eng: "plays", rus: "играет" },
+            { eng: "playing", rus: "играющая" },
+            { eng: "played", rus: "играла" },
+          ],
+          answer: "plays",
+        },
+        {
+          question: "They _____ (not / like) vegetables.",
+          options: [
+            { eng: "doesn't like", rus: "не любит" },
+            { eng: "don't like", rus: "не любят" },
+            { eng: "not like", rus: "" }, // filler
+            { eng: "aren't like", rus: "" },
+          ],
+          answer: "don't like",
+        },
+        {
+          question: "_____ you speak English?",
+          options: [
+            { eng: "Does", rus: "Делает" },
+            { eng: "Do", rus: "" },
+            { eng: "Are", rus: "" },
+            { eng: "Is", rus: "" },
+          ],
+          answer: "Do",
+        },
+
+        // Present Continuous
+        {
+          question: "Look! It _____ (rain) outside.",
+          options: [
+            { eng: "rains", rus: "идет дождь (прост)" },
+            { eng: "is raining", rus: "идет дождь (сейчас)" },
+            { eng: "rained", rus: "шел дождь" },
+            { eng: "rain", rus: "" },
+          ],
+          answer: "is raining",
+        },
+        {
+          question: "We _____ (watch) a movie right now.",
+          options: [
+            { eng: "are watching", rus: "смотрим" },
+            { eng: "watch", rus: "" },
+            { eng: "watched", rus: "" },
+            { eng: "is watching", rus: "" },
+          ],
+          answer: "are watching",
+        },
+        {
+          question: "He _____ (not / sleep) at the moment.",
+          options: [
+            { eng: "isn't sleeping", rus: "не спит" },
+            { eng: "doesn't sleep", rus: "" },
+            { eng: "not sleeping", rus: "" },
+            { eng: "aren't sleeping", rus: "" },
+          ],
+          answer: "isn't sleeping",
+        },
+
+        // Past Simple
+        {
+          question: "I _____ (visit) my grandmother yesterday.",
+          options: [
+            { eng: "visited", rus: "посетил" },
+            { eng: "visit", rus: "" },
+            { eng: "visiting", rus: "" },
+            { eng: "will visit", rus: "" },
+          ],
+          answer: "visited",
+        },
+        {
+          question: "She _____ (go) to the park last week.",
+          options: [
+            { eng: "goed", rus: "" }, // Wrong spelling intentionally
+            { eng: "gone", rus: "" },
+            { eng: "went", rus: "пошла" },
+            { eng: "going", rus: "" },
+          ],
+          answer: "went",
+        },
+        {
+          question: "They _____ (not / finish) their homework.",
+          options: [
+            { eng: "didn't finish", rus: "не закончили" },
+            { eng: "don't finish", rus: "" },
+            { eng: "not finished", rus: "" },
+            { eng: "aren't finish", rus: "" },
+          ],
+          answer: "didn't finish",
+        },
+        {
+          question: "_____ you play football yesterday?",
+          options: [
+            { eng: "Did", rus: "" },
+            { eng: "Do", rus: "" },
+            { eng: "Were", rus: "" },
+            { eng: "Are", rus: "" },
+          ],
+          answer: "Did",
+        },
+      ];
+
+      // --- State Management ---
+      let state = {
+        currentDay: 0,
+        totalStars: 0,
+        currentVocabIndex: 0,
+        vocabScore: 0,
+        currentGrammarIndex: 0,
+        grammarScore: 0,
+        currentDailyWords: [],
+      };
+
+      // --- Initialization ---
+      window.onload = function () {
+        loadDailyWords();
+        updateStars();
+      };
+
+      function loadDailyWords() {
+        state.currentDailyWords =
+          wordDatabase[state.currentDay % wordDatabase.length];
+        renderWordList();
+      }
+
+      function renderWordList() {
+        const container = document.getElementById("word-container");
+        document.getElementById("day-display").innerText = state.currentDay + 1;
+        container.innerHTML = "";
+
+        state.currentDailyWords.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "word-item";
+          div.innerHTML = `
+                    <span class="term">${index + 1}. ${item.word}</span>
+                    <div class="translation">${item.translation}</div>
+                    <div class="example">"${item.example}"</div>
+                `;
+          container.appendChild(div);
+        });
+      }
+
+      // --- Navigation ---
+      function openSection(sectionId) {
+        document.getElementById("dashboard").style.display = "none";
+        document.querySelectorAll(".active-section").forEach((sec) => {
+          sec.style.display = "none";
+        });
+
+        if (sectionId === "words") {
+          document.getElementById("section-words").style.display = "block";
+        } else if (sectionId === "vocab-quiz") {
+          startVocabQuiz();
+          document.getElementById("section-vocab-quiz").style.display = "block";
+        } else if (sectionId === "grammar-quiz") {
+          startGrammarQuiz();
+          document.getElementById("section-grammar-quiz").style.display =
+            "block";
+        }
+      }
+
+      function goHome() {
+        document.getElementById("dashboard").style.display = "grid";
+        document.querySelectorAll(".active-section").forEach((sec) => {
+          sec.style.display = "none";
+        });
+      }
+
+      // --- Vocab Quiz Logic ---
+      function startVocabQuiz() {
+        state.currentVocabIndex = 0;
+        state.vocabScore = 0;
+        shuffleArray(state.currentDailyWords);
+        showVocabQuestion();
+      }
+
+      function showVocabQuestion() {
+        if (state.currentVocabIndex >= state.currentDailyWords.length) {
+          finishQuiz("vocab");
+          return;
+        }
+
+        const wordObj = state.currentDailyWords[state.currentVocabIndex];
+        document.getElementById("vocab-question-text").innerText =
+          `What is the Russian meaning of "${wordObj.word}"?`;
+
+        // Generate options (1 correct + 3 distractors)
+        const distractors = wordDatabase
+          .flat()
+          .filter((w) => w.word !== wordObj.word)
+          .map((w) => w.translation);
+
+        shuffleArray(distractors);
+        const options = [wordObj.translation, ...distractors.slice(0, 3)];
+        shuffleArray(options);
+
+        const optionsContainer = document.getElementById("vocab-options");
+        optionsContainer.innerHTML = "";
+        document.getElementById("vocab-feedback").innerText = "";
+        document.getElementById("vocab-next-btn").style.display = "none";
+
+        options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.innerText = opt;
+          btn.onclick = () => checkVocabAnswer(btn, opt, wordObj.translation);
+          optionsContainer.appendChild(btn);
+        });
+
+        updateProgressBar(
+          "vocab-progress",
+          state.currentVocabIndex,
+          state.currentDailyWords.length,
+        );
+      }
+
+      function checkVocabAnswer(btn, selected, correct) {
+        const allBtns = document.querySelectorAll("#vocab-options .option-btn");
+        allBtns.forEach((b) => (b.disabled = true));
+
+        if (selected === correct) {
+          btn.classList.add("correct");
+          document.getElementById("vocab-feedback").innerText = "Correct! 🌟";
+          document.getElementById("vocab-feedback").style.color =
+            "var(--success)";
+          state.vocabScore++;
+        } else {
+          btn.classList.add("wrong");
+          document.getElementById("vocab-feedback").innerText =
+            `Oops! It was: ${correct}`;
+          document.getElementById("vocab-feedback").style.color =
+            "var(--error)";
+          allBtns.forEach((b) => {
+            if (b.innerText === correct) b.classList.add("correct");
+          });
+        }
+        document.getElementById("vocab-next-btn").style.display =
+          "inline-block";
+      }
+
+      function nextVocabQuestion() {
+        state.currentVocabIndex++;
+        showVocabQuestion();
+      }
+
+      // --- Grammar Quiz Logic ---
+      function startGrammarQuiz() {
+        state.currentGrammarIndex = 0;
+        state.grammarScore = 0;
+        shuffleArray(grammarQuestions);
+        showGrammarQuestion();
+      }
+
+      function showGrammarQuestion() {
+        if (state.currentGrammarIndex >= grammarQuestions.length) {
+          finishQuiz("grammar");
+          return;
+        }
+
+        const qObj = grammarQuestions[state.currentGrammarIndex];
+        document.getElementById("grammar-question-text").innerText =
+          qObj.question;
+
+        const optionsContainer = document.getElementById("grammar-options");
+        optionsContainer.innerHTML = "";
+        document.getElementById("grammar-feedback").innerText = "";
+        document.getElementById("grammar-next-btn").style.display = "none";
+
+        qObj.options.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+
+          // Display English and Russian help
+          const rusText = opt.rus
+            ? `<span class="rus-opt">(${opt.rus})</span>`
+            : "";
+          btn.innerHTML = `<span class="eng-opt">${opt.eng}</span> ${rusText}`;
+
+          btn.onclick = () => checkGrammarAnswer(btn, opt.eng, qObj.answer);
+          optionsContainer.appendChild(btn);
+        });
+
+        updateProgressBar(
+          "grammar-progress",
+          state.currentGrammarIndex,
+          grammarQuestions.length,
+        );
+      }
+
+      function checkGrammarAnswer(btn, selected, correct) {
+        const allBtns = document.querySelectorAll(
+          "#grammar-options .option-btn",
+        );
+        allBtns.forEach((b) => (b.disabled = true));
+
+        if (selected === correct) {
+          btn.classList.add("correct");
+          document.getElementById("grammar-feedback").innerText = "Awesome! 🌟";
+          document.getElementById("grammar-feedback").style.color =
+            "var(--success)";
+          state.grammarScore++;
+        } else {
+          btn.classList.add("wrong");
+          document.getElementById("grammar-feedback").innerText =
+            `Wrong! Correct answer: ${correct}`;
+          document.getElementById("grammar-feedback").style.color =
+            "var(--error)";
+          allBtns.forEach((b) => {
+            // Check the text content against correct answer
+            if (b.querySelector(".eng-opt").innerText === correct)
+              b.classList.add("correct");
+          });
+        }
+        document.getElementById("grammar-next-btn").style.display =
+          "inline-block";
+      }
+
+      function nextGrammarQuestion() {
+        state.currentGrammarIndex++;
+        showGrammarQuestion();
+      }
+
+      // --- Shared Utilities ---
+      function updateProgressBar(id, current, total) {
+        const percent = (current / total) * 100;
+        document.getElementById(id).style.width = percent + "%";
+      }
+
+      function finishQuiz(type) {
+        const score = type === "vocab" ? state.vocabScore : state.grammarScore;
+        const total =
+          type === "vocab"
+            ? state.currentDailyWords.length
+            : grammarQuestions.length;
+        const starsEarned = score;
+
+        state.totalStars += starsEarned;
+        updateStars();
+
+        document.getElementById("result-modal").style.display = "flex";
+        document.querySelector(".final-score").innerText = `${score}/${total}`;
+
+        let msg = "";
+        if (score === total) msg = "Perfect Score! You are a star! 🌟";
+        else if (score > total / 2) msg = "Good job! Keep practicing!";
+        else msg = "Don't give up! Try again tomorrow.";
+
+        document.getElementById("score-message").innerText = msg;
+      }
+
+      function closeModal() {
+        document.getElementById("result-modal").style.display = "none";
+        goHome();
+      }
+
+      function updateStars() {
+        document.getElementById("total-stars").innerText = state.totalStars;
+      }
+
+      function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+    </script>
+  </body>
+</html>
